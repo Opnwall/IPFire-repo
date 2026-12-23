@@ -25,9 +25,18 @@ sub ui_language {
     $UI_LANGUAGE = $main{'LANGUAGE'} || 'en';
     return $UI_LANGUAGE;
 }
+sub normalize_language {
+    my $value = lc(shift // 'en');
+    $value =~ s/[.:@].*$//; $value =~ tr/-/_/;
+    return 'tw' if $value =~ /^(?:tw|zh_(?:tw|hk|mo|hant)(?:_|$))/;
+    return 'zh' if $value =~ /^(?:zh|cn)(?:_|$)/;
+    return $1 if $value =~ /^([a-z]{2,3})(?:_|$)/;
+    return 'en';
+}
+
 sub tr {
     my ($key) = @_;
-    my $code = ui_language();
+    my $code = normalize_language(ui_language());
     $code = 'tw' if $code =~ /^(?:tw|zh[-_](?:TW|HK|Hant))$/i;
     $code = 'zh' if $code =~ /^(?:zh|zh[-_](?:CN|SG|Hans))$/i;
     $code = 'en' unless $code =~ /^[a-z]{2}(?:[-_][A-Za-z0-9]+)*\z/;
@@ -284,6 +293,7 @@ sub coupon_language {
     my ($value, $gui, $languages) = @_;
     my %available = map { $_->[0] => 1 } @$languages;
     $value = $gui if !defined($value) || $value eq '' || $value eq 'auto';
+    $value = normalize_language($value) unless defined($value) && $available{$value};
     return defined($value) && $available{$value} ? $value : 'en';
 }
 

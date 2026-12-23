@@ -6,11 +6,11 @@
 # Speedtest for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> Plugin version: **1.0.5** · Target: **IPFire 2.29 Core Update 206 (x86_64)**
+> Plugin version: **1.0.6** · Target: **IPFire 2.29 Core Update 207 (x86_64)**
 
 Speedtest adds a test page to IPFire's **Services** menu to measure the connection speed from the firewall itself to internet test servers.
 
@@ -81,7 +81,7 @@ This plugin measures the connection from IPFire to internet servers. Test LAN cl
 
 **Tests fail or take a long time:** Try automatic server selection, refresh the server list or reduce the number of connections. Each engine invocation has a 120-second timeout and is retried once on failure, so the total wait can exceed two minutes.
 
-**The interface language does not change:** Check the IPFire GUI language setting and reopen the page. The plugin recognizes English and the Simplified/Traditional Chinese locale identifiers used by Core 206.
+**The interface language does not change:** Check the IPFire GUI language setting and reopen the page. The plugin recognizes English and the Simplified/Traditional Chinese locale identifiers used by Core 207.
 
 ## Uninstallation
 
@@ -96,6 +96,12 @@ After confirmation, uninstallation removes the page, engine, menu, permissions a
 ## Third-Party License
 
 The bundled speedtest-go engine uses the MIT license. A copy is included at `third_party/speedtest-go.LICENSE`.
+
+## Validation Scope
+
+Isolated syntax, language resources and English, Simplified Chinese and Traditional Chinese pages were checked on an actual Core 207 x86_64 system, including locale settings with `.UTF-8` suffixes.
+
+A complete live installation/uninstallation, reboot and long-running traffic regression was not repeated for every plugin in this run.
 
 ## Disclaimer
 

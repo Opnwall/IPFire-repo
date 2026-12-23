@@ -1,20 +1,26 @@
-# Core 206 gettext compatibility for legacy community addon strings.
+# Core 207 gettext compatibility for legacy community addon strings.
 # GPL-2.0-or-later. Core fallback dictionaries: IPFire v2.29-core204.
 package Lang;
 use strict;
 use warnings;
 our (%tr, $language);
 my $directory = __FILE__; $directory =~ s/\.pl$//;
-my $code = lc($language || 'en'); $code =~ tr/-/_/;
-$code = 'tw' if $code =~ /^(?:tw|zh_(?:tw|hk|mo|hant)(?:_|$))/;
-$code = 'zh' if $code =~ /^(?:zh|cn|zh_(?:cn|sg|hans)(?:_|$))$/;
+sub CommunityLocale {
+    my $value = lc(shift // 'en');
+    $value =~ s/[.:@].*$//; $value =~ tr/-/_/;
+    return 'tw' if $value =~ /^(?:tw|zh_(?:tw|hk|mo|hant)(?:_|$))/;
+    return 'zh' if $value =~ /^(?:zh|cn)(?:_|$)/;
+    return $1 if $value =~ /^([a-z]{2,3})(?:_|$)/;
+    return 'en';
+}
+my $code = CommunityLocale($language);
 my (%english, %localized);
 { local %tr; do "$directory/core.en.pl" or die "Missing English community dictionary: $@ $!"; %english = %tr; }
 if ($code eq 'zh' || $code eq 'tw') {
     local %tr; do "$directory/core.$code.pl" or die "Missing Chinese community dictionary: $@ $!";
     %localized = %tr;
 }
-# Legacy aliases no longer provided by the Core 206 dictionaries.
+# Legacy aliases no longer provided by the Core 207 dictionaries.
 my %aliases = (
     'Captive clients' => ['Clients', '客户端', '用戶端'],
     'guardian invalid address or subnet' => ['Invalid host address or subnet.', '主机地址或子网无效。', '主機位址或子網無效。'],

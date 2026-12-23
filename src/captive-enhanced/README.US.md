@@ -6,11 +6,11 @@
 # Captive Portal Enhanced for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> Plugin version: **1.1.13** · Target: **IPFire 2.29 Core Update 206 (x86_64)**
+> Plugin version: **1.1.14** · Target: **IPFire 2.29 Core Update 207 (x86_64)**
 
 A community-maintained enhanced Captive Portal plugin for IPFire, featuring a Chinese interface, multilingual guest authentication, coupons, manual client authorization, custom branding, terms and conditions, and Chinese PDF export.
 
@@ -67,7 +67,7 @@ The Captive Portal provides authentication and access control only. It does not 
 
 - The native IPFire Captive Portal must be installed, including `/usr/local/bin/captivectrl` and `/etc/httpd/conf/vhosts.d/captive.conf`.
 - Perl modules: `CGI`, `HTML::Template`, `PDF::API2`, `File::LibMagic`, `JSON::PP`, and `Digest::SHA`.
-- Bash, `flock`, `tar`, and Apache administration commands. The legacy language-cache tool is not required on Core 206.
+- Bash, `flock`, `tar`, and Apache administration commands. The legacy language-cache tool is not required on Core 207.
 
 ## Installation
 
@@ -172,7 +172,11 @@ Rollback restores the programs and Captive Portal data from the selected snapsho
 
 ## Validation Scope
 
-This Core 206 run checked upgrade, management pages in all three languages and three test PDF exports. Disabled portal zones, clients and coupons were retained. Live portal authentication, redemption and Windows redirects were not exercised.
+Isolated syntax, language resources and English, Simplified Chinese and Traditional Chinese pages were checked on an actual Core 207 x86_64 system, including locale settings with `.UTF-8` suffixes.
+
+A complete live installation/uninstallation, reboot and long-running traffic regression was not repeated for every plugin in this run.
+
+Live guest authentication, coupon redemption and redirects were not exercised.
 
 ## Security Design
 
@@ -200,7 +204,7 @@ captive-enhanced/
 
 ## Known Limitations
 
-- Full hardware validation currently covers IPFire 2.29 Core Update 206 x86_64 only.
+- Full hardware validation currently covers IPFire 2.29 Core Update 207 x86_64 only.
 - The Captive Portal cannot isolate guest devices on the same Layer 2 network.
 - Administrator-provided welcome titles, company names, and terms text are not translated automatically.
 - The bundled font cannot guarantee coverage for every Unicode character or complex text layout.

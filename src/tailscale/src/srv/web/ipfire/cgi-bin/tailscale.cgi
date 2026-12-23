@@ -216,10 +216,10 @@ my %fallback_tw = (
 sub L {
     my ($key) = @_;
     my $lang_key = "tailscale $key";
-    if (($Lang::language || '') =~ /^(?:tw|zh[-_](?:TW|HK|Hant))$/i && exists $fallback_tw{$key}) {
+    if (Lang::CommunityLocale($Lang::language) =~ /^(?:tw|zh[-_](?:TW|HK|Hant))$/i && exists $fallback_tw{$key}) {
         return utf8_bytes($fallback_tw{$key});
     }
-    if (($Lang::language || '') =~ /^(?:zh|zh[-_](?:CN|SG|Hans))$/i && exists $fallback_zh{$key}) {
+    if (Lang::CommunityLocale($Lang::language) =~ /^(?:zh|zh[-_](?:CN|SG|Hans))$/i && exists $fallback_zh{$key}) {
         return utf8_bytes($fallback_zh{$key});
     }
     return utf8_bytes($fallback{$key} || $Lang::tr{$lang_key} || $key);

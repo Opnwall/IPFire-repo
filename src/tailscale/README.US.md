@@ -6,11 +6,11 @@
 # Tailscale for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> Plugin version: **1.0.5** · Target: **IPFire 2.29 Core Update 206 (x86_64)**
+> Plugin version: **1.0.6** · Target: **IPFire 2.29 Core Update 207 (x86_64)**
 
 Tailscale for IPFire provides a native Web management interface for configuring and managing Tailscale from the IPFire administration interface.
 
@@ -29,7 +29,7 @@ Tailscale for IPFire provides a native Web management interface for configuring 
 
 | Platform | Version |
 | --- | --- |
-| IPFire | 2.29 Core Update 206 |
+| IPFire | 2.29 Core Update 207 |
 | Architecture | x86_64 / amd64 |
 
 ## Installation
@@ -76,6 +76,12 @@ The installer downloads official static binaries from [Tailscale packages](https
 - The plugin settings page uses authentication keys for automated deployment.
 - Advertised routes and exit-node use require manual approval in the Tailscale administration console.
 - DNS takeover is disabled by default (`--accept-dns=false`) to avoid overriding IPFire's local DNS configuration.
+
+## Validation Scope
+
+Isolated syntax, language resources and English, Simplified Chinese and Traditional Chinese pages were checked on an actual Core 207 x86_64 system, including locale settings with `.UTF-8` suffixes.
+
+A complete live installation/uninstallation, reboot and long-running traffic regression was not repeated for every plugin in this run.
 
 ## Disclaimer
 

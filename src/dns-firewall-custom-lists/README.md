@@ -6,11 +6,11 @@
 # DNS Firewall Custom Lists for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> 插件版本：**1.1.5** · 适用系统：**IPFire 2.29 Core Update 206（x86_64）**
+> 插件版本：**1.1.6** · 适用系统：**IPFire 2.29 Core Update 207（x86_64）**
 
 本插件扩展 IPFire 原生 DNS 防火墙页面，支持用户管理自定义 HTTPS RPZ 规则源，并保留官方列表的启停和访问控制行为。
 
@@ -44,7 +44,7 @@ cd dns-firewall-custom-lists
 ./install.sh
 ```
 
-安装器检查 Core 206 和所需命令、校验脚本语法、在 `/root` 下创建带时间戳的备份，安装程序和语言资源、准备共享锁并重载 DNS。现有自定义列表配置会保留；Core 206 不依赖旧语言缓存程序。
+安装器检查 Core 207 和所需命令、校验脚本语法、在 `/root` 下创建带时间戳的备份，安装程序和语言资源、准备共享锁并重载 DNS。现有自定义列表配置会保留；Core 207 不依赖旧语言缓存程序。
 
 ## 使用
 
@@ -111,9 +111,11 @@ ipfrepo remove dns-firewall-custom-lists
 
 ## 验证范围
 
-2026 年 11 月 25 日已验证 Core 206 升级、英简繁页面、添加列表表单、正常 DNS 解析和单个官方区域的安全传输。
+已在实际 Core 207 x86_64 系统上完成隔离语法、语言资源及英文、简体中文、繁体中文页面检查，包含带 `.UTF-8` 的语言设置。
 
-完整 RPZ 批量更新遇到上游 TLS 连接重置，未计为通过。官方传输限制并发数，并设置 180 秒批次超时；失败不会清空现有规则。
+本轮未对全部插件重复执行实际安装/卸载、重启及长时间业务流量回归。
+
+未重新执行完整 RPZ 批量传输测试。
 
 ## 注意事项
 

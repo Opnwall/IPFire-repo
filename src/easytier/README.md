@@ -6,11 +6,11 @@
 # EasyTier for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> 插件版本：**1.0.2** · 适用系统：**IPFire 2.29 Core Update 206（x86_64）**
+> 插件版本：**1.0.3** · 适用系统：**IPFire 2.29 Core Update 207（x86_64）**
 
 适用于 IPFire 的社区 EasyTier 组网 VPN 插件。通过 Web 管理界面配置网络名称、密码和对端节点，即可连接不同地点的设备，并可选择访问远程局域网。
 
@@ -20,9 +20,9 @@
 
 | 项目 | 说明 |
 | --- | --- |
-| 插件版本 | 1.0.2 |
+| 插件版本 | 1.0.3 |
 | 内置二进制 | EasyTier 2.6.4 核心 / CLI |
-| 支持的系统 | IPFire 2.29 Core Update 206 |
+| 支持的系统 | IPFire 2.29 Core Update 207 |
 | 架构 | x86_64 |
 | 菜单 | 服务 → EasyTier |
 | 界面语言 | 简体中文、繁体中文和英文，跟随 GUI 设置 |
@@ -64,7 +64,7 @@ ipfrepo install easytier
 离线安装时，下载并校验压缩包，传输到 IPFire 后执行：
 
 ```sh
-tar -xzf easytier-1.0.2-x86_64.tar.gz
+tar -xzf easytier-1.0.3-x86_64.tar.gz
 cd easytier
 bash install.sh
 ```
@@ -190,6 +190,12 @@ bash uninstall.sh
 
 - [EasyTier 项目](https://github.com/EasyTier/EasyTier)
 - [内置的 v2.6.4 版本](https://github.com/EasyTier/EasyTier/releases/tag/v2.6.4)
+
+## 验证范围
+
+已在实际 Core 207 x86_64 系统上完成隔离语法、语言资源及英文、简体中文、繁体中文页面检查，包含带 `.UTF-8` 的语言设置。
+
+本轮未对全部插件重复执行实际安装/卸载、重启及长时间业务流量回归。
 
 ## 免责声明
 

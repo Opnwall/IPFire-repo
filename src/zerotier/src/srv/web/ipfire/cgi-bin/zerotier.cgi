@@ -143,10 +143,10 @@ sub zt_tr {
         'zerotier no peer info' => '暫無節點資訊',
     );
 
-    if (($Lang::language || '') =~ /^(?:tw|zh[-_](?:TW|HK|Hant))$/i && exists $tw{$key}) {
+    if (Lang::CommunityLocale($Lang::language) =~ /^(?:tw|zh[-_](?:TW|HK|Hant))$/i && exists $tw{$key}) {
         return utf8_bytes($tw{$key});
     }
-    if (($Lang::language || '') =~ /^(?:zh|zh[-_](?:CN|SG|Hans))$/i && exists $zh{$key}) {
+    if (Lang::CommunityLocale($Lang::language) =~ /^(?:zh|zh[-_](?:CN|SG|Hans))$/i && exists $zh{$key}) {
         return utf8_bytes($zh{$key});
     }
     if (exists $en{$key}) {

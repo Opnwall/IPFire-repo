@@ -1,4 +1,8 @@
 #!/bin/bash
+# Validate before copying files or changing service state.
+[ "$(uname -m)" = x86_64 ] && [ "$(cat /opt/pakfire/db/core/mine 2>/dev/null)" = 207 ] || {
+    echo 'Requires IPFire Core 207 on x86_64' >&2; exit 1;
+}
 # Install the DNS Firewall custom-list community plugin on Core 203/204.
 
 set -Eeuo pipefail
@@ -26,8 +30,8 @@ if [[ ! -f /srv/web/ipfire/cgi-bin/dnsbl.cgi || ! -f /usr/local/bin/update-rpzs 
 fi
 
 core="$(cat /opt/pakfire/db/core/mine 2>/dev/null || true)"
-if [[ "${core}" != "203" && "${core}" != "204" && "${core}" != "206" ]]; then
-	echo "Unsupported IPFire Core Update: ${core:-unknown}. Supported: 203, 204 and 206." >&2
+if [[ "${core}" != "207" ]]; then
+	echo "Unsupported IPFire Core Update: ${core:-unknown}. Supported: 207." >&2
 	exit 1
 fi
 
@@ -35,12 +39,12 @@ fi
 baseline_needs_core_marker=0
 if [[ -s "${ORIGINAL_DIR}/dnsbl.cgi" && -s "${ORIGINAL_DIR}/update-rpzs" ]]; then
 	baseline_core="$(cat "${ORIGINAL_DIR}/core" 2>/dev/null || true)"
-	# Verified against the official Core 204 x86_64 installation ISO, not HEAD.
-	# This permits a legacy unmarked baseline only when BOTH files are exact.
-	if [[ -z "${baseline_core}" && "${core}" == "204" &&
-		"$(sha256sum "${ORIGINAL_DIR}/dnsbl.cgi" | cut -d' ' -f1)" == "91a0d59e947ac455404c8b548b84cabd7a30a5823c7de532a437eaf57116503f" &&
+	# Official core207 commit 6d60136: promote a previous marker ONLY when
+	# both restoration files are byte-identical to the verified Core 207 files.
+	if [[ "${baseline_core}" != "${core}" &&
+		"$(sha256sum "${ORIGINAL_DIR}/dnsbl.cgi" | cut -d' ' -f1)" == "51f8bb5ab75e9793f376957e9f7ac7ab3849357bf6ed295a3c3c0a159dfc7e23" &&
 		"$(sha256sum "${ORIGINAL_DIR}/update-rpzs" | cut -d' ' -f1)" == "95c23bda9f4aa5f63f03cf64913f7333987a35bd6aee9cf8888222fcf0bb09ce" ]]; then
-		baseline_core=204
+		baseline_core="${core}"
 		baseline_needs_core_marker=1
 	fi
 	if [[ "${baseline_core}" != "${core}" ]]; then
@@ -69,6 +73,8 @@ exec 9<>"${LOCK_FILE}"
 flock -x 9
 
 if [[ "${baseline_needs_core_marker}" == 1 ]]; then
+	mkdir -p "${BACKUP_DIR}/baseline"
+	[[ ! -f "${ORIGINAL_DIR}/core" ]] || cp -a "${ORIGINAL_DIR}/core" "${BACKUP_DIR}/baseline/core.before"
 	printf '%s\n' "${core}" > "${ORIGINAL_DIR}/core"
 fi
 

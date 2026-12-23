@@ -6,11 +6,11 @@
 # sing-box for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> Plugin version: **1.0.5** · Target: **IPFire 2.29 Core Update 206 (x86_64)**
+> Plugin version: **1.0.6** · Target: **IPFire 2.29 Core Update 207 (x86_64)**
 
 sing-box is an open-source network proxy platform supporting multiple proxy protocols. It provides flexible configuration for proxying, traffic routing, load balancing and secure access.
 
@@ -52,6 +52,14 @@ bash uninstall.sh
 
 1. The plugin provides boot autostart support.
 2. The default configuration enables the API. Open `http://lan_ip:9090/ui` to access the dashboard.
+
+## Validation Scope
+
+Isolated syntax, language resources and English, Simplified Chinese and Traditional Chinese pages were checked on an actual Core 207 x86_64 system, including locale settings with `.UTF-8` suffixes.
+
+The updated binary and bundled configuration checks passed.
+
+A complete live installation/uninstallation, reboot and long-running traffic regression was not repeated for every plugin in this run.
 
 ## Disclaimer
 

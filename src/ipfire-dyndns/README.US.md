@@ -6,11 +6,11 @@
 # DDNS Provider Patch for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> Plugin version: **1.0.4** · Target: **IPFire 2.29 Core Update 206 (x86_64)**
+> Plugin version: **1.0.5** · Target: **IPFire 2.29 Core Update 207 (x86_64)**
 
 This package adds extra DDNS providers to IPFire's `ddns` package:
 
@@ -46,7 +46,7 @@ The installer will:
 - run Python syntax checks
 - verify the new providers are listed by `/usr/bin/ddns`
 
-The installer discovers the active Python `ddns` package automatically. On Core Update 206, the path is:
+The installer discovers the active Python `ddns` package automatically. On Core Update 207, the path is:
 
 ```text
 /usr/lib/python3.10/site-packages/ddns
@@ -180,6 +180,14 @@ The main patch file is:
 ```text
 src/patches/ddns-014-dns-provider-support.patch
 ```
+
+## Validation Scope
+
+Isolated syntax, language resources and English, Simplified Chinese and Traditional Chinese pages were checked on an actual Core 207 x86_64 system, including locale settings with `.UTF-8` suffixes.
+
+The patch passed reverse/apply and Python compilation checks on a copy of device source. Provider API writes were not exercised.
+
+A complete live installation/uninstallation, reboot and long-running traffic regression was not repeated for every plugin in this run.
 
 ## Disclaimer
 

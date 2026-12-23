@@ -17,6 +17,6 @@ rm -rf /var/ipfire/easytier /run/easytier
 /etc/init.d/apache reload
 echo "Removed plugin; private configuration backup: $backup"
 
-# Remove only this addon's Core 206 language adapter.
+# Remove only this addon's Core 207 language adapter.
 rm -f /var/ipfire/community-lang/easytier.pl
 rm -rf /var/ipfire/community-lang/easytier

@@ -38,11 +38,8 @@ for i, line in enumerate(lines):
         assert verify.extractfile(f'{fields[0]}/VERSION').read().decode().strip() == version
     digest = hashlib.sha256((output / filename).read_bytes()).hexdigest()
     fields[1:4] = [version, filename, digest]
-    fields[5] = fields[5].replace('Core 204','Core 206')
-    fields[6] = fields[6].replace('Core 204','Core 206')
-    if fields[0] == 'lang':
-        fields[5] = 'Core 206 gettext 简繁汉化、远程下载与重定向缓存修复'
-        fields[6] = 'Core 206 gettext Chinese localization with remote downloads and redirect cache bypass'
+    fields[5] = fields[5].replace('Core 204','Core 207')
+    fields[6] = fields[6].replace('Core 204','Core 207')
     lines[i] = '|'.join(fields)
     keep.add(filename)
     checksums.append(f'{digest}  {filename}\n')

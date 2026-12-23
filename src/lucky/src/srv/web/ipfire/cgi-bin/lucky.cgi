@@ -87,7 +87,7 @@ my $running = service_running();
 my $host = $ENV{'HTTP_HOST'} || $ENV{'SERVER_NAME'} || $ENV{'SERVER_ADDR'} || "";
 $host =~ s/:\d+$//;
 my $url = "https://" . $host . ":" . ($config{LUCKY_HTTP_PORT} || "16601") . "/";
-my $version = file_first_line("/opt/lucky/VERSION") || "v2.27.2";
+my $version = file_first_line("/opt/lucky/VERSION") || "v3.5.0";
 
 &Header::showhttpheaders();
 &Header::openpage("Lucky", 1, "");

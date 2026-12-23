@@ -17,7 +17,7 @@ class RepositoryClientTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         for directory in ('opt/pakfire/db/core', 'usr/local/bin', 'usr/bin', 'tmp', 'mock'):
             (self.root / directory).mkdir(parents=True)
-        (self.root / 'opt/pakfire/db/core/mine').write_text('206\n')
+        (self.root / 'opt/pakfire/db/core/mine').write_text('207\n')
         self.env = {**os.environ, 'PATH': str(self.root / 'mock') + ':' + os.environ['PATH'],
                     'TEST_ROOT': str(self.root), 'TEST_ARCH': 'x86_64'}
         self.env.pop('IPFREPO_BASE_URL', None)
@@ -71,7 +71,7 @@ esac''')
 
     def test_unsupported_platform_rejected_before_download_or_mutation(self):
         core = self.root / 'opt/pakfire/db/core/mine'
-        for arch, version in [('aarch64', '206'), ('x86_64', '204'), ('x86_64', '205'), ('x86_64', '207')]:
+        for arch, version in [('aarch64', '207'), ('x86_64', '204'), ('x86_64', '205'), ('x86_64', '206')]:
             self.env['TEST_ARCH'] = arch
             core.write_text(version + '\n')
             self.run_script('installer', ok=False)

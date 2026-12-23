@@ -6,11 +6,11 @@
 # ZeroTier for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> 插件版本：**1.0.5** · 适用系统：**IPFire 2.29 Core Update 206（x86_64）**
+> 插件版本：**1.0.6** · 适用系统：**IPFire 2.29 Core Update 207（x86_64）**
 
 本项目为 IPFire WebUI 添加了一个 ZeroTier VPN 管理页面。
 
@@ -63,6 +63,12 @@ ALLOW_DEFAULT=on
 5. 登录 ZeroTier 控制台，对该节点进行授权（Authorize）
 
 完成授权后，设备即可加入 ZeroTier 网络。
+
+## 验证范围
+
+已在实际 Core 207 x86_64 系统上完成隔离语法、语言资源及英文、简体中文、繁体中文页面检查，包含带 `.UTF-8` 的语言设置。
+
+本轮未对全部插件重复执行实际安装/卸载、重启及长时间业务流量回归。
 
 ## 免责声明
 

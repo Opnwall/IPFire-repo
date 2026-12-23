@@ -6,11 +6,11 @@
 # Lucky for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> Plugin version: **1.0.5** · Target: **IPFire 2.29 Core Update 206 (x86_64)**
+> Plugin version: **1.0.6** · Target: **IPFire 2.29 Core Update 207 (x86_64)**
 
 This plugin integrates **Lucky** into the IPFire Web UI for graphical management.
 
@@ -30,9 +30,9 @@ Lucky is an all-in-one tool for home networks and routers, providing dynamic DNS
 
 ## Upstream Version
 
-Upstream release: [Lucky v2.27.2](https://github.com/gdy666/lucky/releases/tag/v2.27.2).
+Upstream release: [Lucky v3.5.0](https://github.com/gdy666/lucky/releases/tag/v3.5.0).
 
-Bundled archive: `lucky_2.27.2_Linux_x86_64.tar.gz`.
+Bundled archive: `lucky_3.5.0_Linux_x86_64.tar.gz`.
 
 ## Installation
 
@@ -75,7 +75,15 @@ sh uninstall.sh
 
 | IPFire version | Architecture | Status |
 | --- | --- | --- |
-| 2.29 Core 206 | x86_64 | Isolated compatibility checks passed |
+| 2.29 Core 207 | x86_64 | Isolated compatibility checks passed |
+
+## Validation Scope
+
+Isolated syntax, language resources and English, Simplified Chinese and Traditional Chinese pages were checked on an actual Core 207 x86_64 system, including locale settings with `.UTF-8` suffixes.
+
+The updated binary passed version execution and Web startup checks in a separate network namespace.
+
+A complete live installation/uninstallation, reboot and long-running traffic regression was not repeated for every plugin in this run.
 
 ## Disclaimer
 

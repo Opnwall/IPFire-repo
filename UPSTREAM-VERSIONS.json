@@ -1,0 +1,79 @@
+[
+  {
+    "plugin": "adguardhome",
+    "upstream": "AdGuardHome",
+    "version": "v1.0.3",
+    "url": "https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.3/AdGuardHome_linux_amd64.tar.gz",
+    "archive_sha256": "a0c599480f511178abec1fe1c05a7a7656a9772611618f1968243bd62ccabd2e",
+    "binary_sha256": "a77f1155d11ca90c36e9f60989952560526cb723a4726bc5cebcacc726f23af5",
+    "path": "src/adguardhome/src/opt/adguardhome/AdGuardHome"
+  },
+  {
+    "plugin": "lucky",
+    "upstream": "lucky",
+    "version": "v3.5.0",
+    "url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_x86_64.tar.gz",
+    "archive_sha256": "51de79d5ccac4f22fc0b3b311f7f6641b92d6469066dc135e73bb717f843b816",
+    "binary_sha256": "e31f1a4522198a58c4f4dafb2ec941cfa62a1a42c5b2b268afd9a05ee985ead7",
+    "path": "src/lucky/src/opt/lucky/bin/lucky"
+  },
+  {
+    "plugin": "mihomo",
+    "upstream": "mihomo",
+    "version": "v1.19.35",
+    "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-linux-amd64-v1.19.35.gz",
+    "archive_sha256": "1230ba33f77f9da3a79583a4ebaacf12c4fb61884a4e9f178e96ced3f685f72a",
+    "binary_sha256": "0f3f476f9d3ae85bc8f95fe397af7ab822a1c4548a66a2e60d5de176d0c92f4a",
+    "path": "src/mihomo/src/usr/local/bin/mihomo"
+  },
+  {
+    "plugin": "sing-box",
+    "upstream": "sing-box",
+    "version": "v1.14.10",
+    "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.10/sing-box-1.14.10-linux-amd64.tar.gz",
+    "archive_sha256": "735c69efe07748af75f29ab5cb6c75b233980cc8591cb8439b037e2d1d1d00ef",
+    "binary_sha256": "ad30edb02d7341fdadc7ec9d84e4a31206a001c6a6f99347bac3c3d1a18de39a",
+    "path": "src/sing-box/src/usr/local/bin/sing-box"
+  },
+  {
+    "plugin": "syncthing",
+    "upstream": "syncthing",
+    "version": "v2.2.0",
+    "url": "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-linux-amd64-v2.2.0.tar.gz",
+    "archive_sha256": "7482a95771c7ac7adf1b59dd1c471ca11ab54387c35557a209d09a7b363dcda4",
+    "binary_sha256": "84d811382ba052f7cd124ef87a5350f3f4e245e3e862e695bc80bbb27db2e2eb",
+    "path": "src/syncthing/src/usr/local/bin/syncthing"
+  },
+  {
+    "plugin": "tailscale",
+    "version": "1.106.6",
+    "url": "https://pkgs.tailscale.com/stable/tailscale_1.106.6_amd64.tgz",
+    "archive_sha256": "c5913f5e0ffe507759df6bdc318c6668b808dd798dd48ccdb085403c3b702eb7"
+  },
+  {
+    "plugin": "mihomo-dashboard",
+    "version": "v1.281.1",
+    "url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.281.1/compressed-dist.tgz",
+    "archive_sha256": "fc9da9bdeebfad817584379cb955d38188417a961e3ba2f0a345de1cdf9b0b1e"
+  },
+  {
+    "plugin": "easytier",
+    "version": "2.6.4",
+    "status": "already latest stable; ELF version verified on Core 207"
+  },
+  {
+    "plugin": "speedtest",
+    "version": "1.8.3",
+    "status": "already latest stable; ELF version verified on Core 207"
+  },
+  {
+    "plugin": "ttyd",
+    "version": "1.7.7",
+    "status": "already latest stable; ELF version verified on Core 207"
+  },
+  {
+    "plugin": "zerotier",
+    "version": "1.16.2",
+    "status": "already latest stable; ELF version verified on Core 207"
+  }
+]

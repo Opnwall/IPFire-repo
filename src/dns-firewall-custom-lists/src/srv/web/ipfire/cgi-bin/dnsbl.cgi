@@ -450,10 +450,10 @@ END
         	# Loop through the available blocklists.
         	foreach my $list (@{ $dnsbl }) {
 			my $name = $list->{"name"};
-                $name = main::_($name) if !$list->{"custom"} && defined(&main::_);
+                $name = $Lang::tr{$name} // main::_($name) if !$list->{"custom"};
                 $name = &html_escape($name);
 			my $description = $list->{"description"};
-                $description = main::_($description) if !$list->{"custom"} && defined(&main::_);
+                $description = $Lang::tr{$description} // main::_($description) if !$list->{"custom"};
                 $description = &html_escape($description);
 			my $zone = $list->{"zone"};
 			my $form_id = "list-" . substr(sha256_hex($zone), 0, 16);
@@ -875,7 +875,7 @@ sub format_domain_to_unicode($) {
 	return $unicode;
 }
 
-# Core 206 moved domain validation into Network; retain the older API fallback.
+# Core 207 moved domain validation into Network; retain the older API fallback.
 sub valid_domain {
     my ($domain) = @_;
     return Network::check_fqdn($domain) if defined(&Network::check_fqdn);

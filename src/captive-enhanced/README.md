@@ -6,11 +6,11 @@
 # Captive Portal Enhanced for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> 插件版本：**1.1.13** · 适用系统：**IPFire 2.29 Core Update 206（x86_64）**
+> 插件版本：**1.1.14** · 适用系统：**IPFire 2.29 Core Update 207（x86_64）**
 
 面向 IPFire 的社区版强制门户增强插件，提供中文界面、多语言访客认证、上网劵、手动客户端授权、品牌徽标、条款展示及中文 PDF 导出。
 
@@ -65,10 +65,10 @@
 
 ## 系统要求
 
-- IPFire 2.29；本版本已在 Core Update 206 x86_64 上验证。
+- IPFire 2.29；本版本已在 Core Update 207 x86_64 上验证。
 - 系统原生 Captive Portal 已安装，并存在 `/usr/local/bin/captivectrl` 和 `/etc/httpd/conf/vhosts.d/captive.conf`。
 - Perl 模块：`CGI`、`HTML::Template`、`PDF::API2`、`File::LibMagic`、`JSON::PP`、`Digest::SHA`。
-- Bash、`flock`、`tar`、Apache 管理命令。Core 206 不要求旧语言缓存程序。
+- Bash、`flock`、`tar`、Apache 管理命令。Core 207 不要求旧语言缓存程序。
 
 ## 安装插件
 
@@ -172,7 +172,11 @@ bash uninstall.sh /var/backups/captive-enhanced/<日期时间>-<PID>
 
 ## 验证范围
 
-Core 206 本轮已验证升级、英简繁管理页面和三种语言的测试 PDF 导出；门户区域的关闭状态、客户端及上网券数据保持不变。未开启门户进行真实接入认证、兑换或 Windows 跳转测试。
+已在实际 Core 207 x86_64 系统上完成隔离语法、语言资源及英文、简体中文、繁体中文页面检查，包含带 `.UTF-8` 的语言设置。
+
+本轮未对全部插件重复执行实际安装/卸载、重启及长时间业务流量回归。
+
+未开启门户执行真实访客认证、上网券兑换和跳转测试。
 
 ## 安全设计
 

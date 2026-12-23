@@ -6,11 +6,11 @@
 # AdGuard Home for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> Plugin version: **1.0.5** · Target: **IPFire 2.29 Core Update 206 (x86_64)**
+> Plugin version: **1.0.6** · Target: **IPFire 2.29 Core Update 207 (x86_64)**
 
 AdGuard Home is a network-wide DNS filtering solution that provides ad blocking and privacy protection for all devices on your home or business network. All DNS requests from clients, including smartphones, computers, smart TVs and IoT devices, are routed through AdGuard Home, which can block advertisements, trackers and malicious domains while providing secure and controllable DNS resolution.
 
@@ -22,7 +22,7 @@ This project integrates AdGuard Home with the IPFire firewall and provides a nat
 
 ## Recommended DNS Flow
 
-In IPFire Core 206, the system DNS resolver is provided by Knot Resolver, which listens on port `53` by default. To make AdGuard Home effective for LAN clients, the recommended flow is:
+In IPFire Core 207, the system DNS resolver is provided by Knot Resolver, which listens on port `53` by default. To make AdGuard Home effective for LAN clients, the recommended flow is:
 
 ```text
 Client -> AdGuard Home:53 -> Knot Resolver:5353 -> Upstream DNS
@@ -154,6 +154,14 @@ cp -a /etc/knot-resolver/config.yaml.bak.<timestamp> /etc/knot-resolver/config.y
 ```sh
 sh uninstall.sh
 ```
+
+## Validation Scope
+
+Isolated syntax, language resources and English, Simplified Chinese and Traditional Chinese pages were checked on an actual Core 207 x86_64 system, including locale settings with `.UTF-8` suffixes.
+
+The updated binary passed version execution and Web startup checks in a separate network namespace.
+
+A complete live installation/uninstallation, reboot and long-running traffic regression was not repeated for every plugin in this run.
 
 ## Disclaimer
 

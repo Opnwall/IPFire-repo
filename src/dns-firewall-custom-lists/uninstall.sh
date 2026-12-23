@@ -68,7 +68,7 @@ if [[ -x /usr/local/bin/update-lang-cache ]]; then /usr/local/bin/update-lang-ca
 echo "Uninstallation completed."
 echo "Custom-list data backup: ${BACKUP_DIR}"
 
-# Remove only this addon's Core 206 language adapter.
+# Remove only this addon's Core 207 language adapter.
 rm -f /var/ipfire/community-lang/dns-firewall-custom-lists.pl
 rm -rf /var/ipfire/community-lang/dns-firewall-custom-lists
 rm -f /var/ipfire/addon-lang/dnsbl-custom.en.pl /var/ipfire/addon-lang/dnsbl-custom.zh.pl /var/ipfire/addon-lang/dnsbl-custom.tw.pl

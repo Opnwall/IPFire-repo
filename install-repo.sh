@@ -33,8 +33,8 @@ check_platform() {
         exit 1
     }
     core_version="$(cat /opt/pakfire/db/core/mine)"
-    [ "$core_version" = "206" ] || {
-        echo "error: IPFire Core 206 is required (detected: $core_version)" >&2
+    [ "$core_version" = "207" ] || {
+        echo "error: IPFire Core 207 is required (detected: $core_version)" >&2
         exit 1
     }
 }

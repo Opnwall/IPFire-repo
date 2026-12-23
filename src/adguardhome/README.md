@@ -6,11 +6,11 @@
 # AdGuard Home for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> 插件版本：**1.0.5** · 适用系统：**IPFire 2.29 Core Update 206（x86_64）**
+> 插件版本：**1.0.6** · 适用系统：**IPFire 2.29 Core Update 207（x86_64）**
 
 AdGuard Home 是一个基于 DNS 的全网广告拦截和隐私保护解决方案，可为家庭和企业网络中的所有设备提供统一的 DNS 过滤服务。所有客户端（如手机、电脑、智能电视和 IoT 设备）的域名请求都会先经过 AdGuard Home，由其负责拦截广告、跟踪器、恶意域名，并提供安全、可控的 DNS 解析能力。
 
@@ -22,7 +22,7 @@ AdGuard Home 是一个基于 DNS 的全网广告拦截和隐私保护解决方�
 
 ## 推荐 DNS 链路
 
-在 IPFire Core 206中，系统 DNS 解析器由 Knot Resolver 提供，默认监听 `53` 端口。如果希望 AdGuard Home 对局域网客户端生效，推荐把链路调整为：
+在 IPFire Core 207中，系统 DNS 解析器由 Knot Resolver 提供，默认监听 `53` 端口。如果希望 AdGuard Home 对局域网客户端生效，推荐把链路调整为：
 
 ```text
 客户端 -> AdGuard Home:53 -> Knot Resolver:5353 -> 上游 DNS
@@ -154,6 +154,14 @@ cp -a /etc/knot-resolver/config.yaml.bak.<时间戳> /etc/knot-resolver/config.y
 ```sh
 sh uninstall.sh
 ```
+## 验证范围
+
+已在实际 Core 207 x86_64 系统上完成隔离语法、语言资源及英文、简体中文、繁体中文页面检查，包含带 `.UTF-8` 的语言设置。
+
+新版二进制版本执行及独立网络空间中的 Web 启动检查通过。
+
+本轮未对全部插件重复执行实际安装/卸载、重启及长时间业务流量回归。
+
 ## 免责声明
 
 这是一个非官方社区项目，与 IPFire 团队没有任何关联，自行承担使用过程中可能产生的风险。

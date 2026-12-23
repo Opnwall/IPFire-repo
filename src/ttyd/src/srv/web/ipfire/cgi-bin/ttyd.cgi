@@ -109,11 +109,11 @@ sub ttyd_tr {
 		'ttyd not running' => 'ttyd 未執行。請確認 ttyd 已安裝、SSH 已啟用，並且 IPFire WebUI 憑證可用。',
 	);
 
-	if (($Lang::language || "") =~ /^(?:tw|zh[-_](?:TW|HK|Hant))$/i && exists $tw{$key}) {
+	if (Lang::CommunityLocale($Lang::language) =~ /^(?:tw|zh[-_](?:TW|HK|Hant))$/i && exists $tw{$key}) {
 		return $tw{$key};
 	}
 
-	if (($Lang::language || "") =~ /^(?:zh|zh[-_](?:CN|SG|Hans))$/i && exists $zh{$key}) {
+	if (Lang::CommunityLocale($Lang::language) =~ /^(?:zh|zh[-_](?:CN|SG|Hans))$/i && exists $zh{$key}) {
 		return $zh{$key};
 	}
 

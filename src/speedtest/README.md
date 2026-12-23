@@ -6,13 +6,13 @@
 # Speedtest for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> 插件版本：**1.0.5** · 适用系统：**IPFire 2.29 Core Update 206（x86_64）**
+> 插件版本：**1.0.6** · 适用系统：**IPFire 2.29 Core Update 207（x86_64）**
 
-插件版本：**1.0.5**，适用系统：**IPFire 2.29 Core Update 206，x86_64**
+插件版本：**1.0.6**，适用系统：**IPFire 2.29 Core Update 207，x86_64**
 
 Speedtest 在 IPFire 管理页面的“服务”菜单中添加测速入口，用于测试防火墙自身到互联网测速服务器的连接速度。
 
@@ -83,7 +83,7 @@ chmod +x install.sh uninstall.sh
 
 **测速失败或等待较久**：尝试自动选择服务器、刷新列表或降低并发连接数。每次引擎测速最多等待 120 秒；失败后会自动重试一次，因此总等待时间可能超过两分钟。
 
-**界面语言未变化**：确认 IPFire 的界面语言设置后重新打开页面。插件识别英文，以及 Core 206 使用的简体、繁体语言标识。
+**界面语言未变化**：确认 IPFire 的界面语言设置后重新打开页面。插件识别英文，以及 Core 207 使用的简体、繁体语言标识。
 
 ## 卸载插件
 
@@ -98,6 +98,12 @@ chmod +x install.sh uninstall.sh
 ## 第三方许可
 
 随包引擎 speedtest-go 使用 MIT 许可证，许可证副本位于 `third_party/speedtest-go.LICENSE`。
+
+## 验证范围
+
+已在实际 Core 207 x86_64 系统上完成隔离语法、语言资源及英文、简体中文、繁体中文页面检查，包含带 `.UTF-8` 的语言设置。
+
+本轮未对全部插件重复执行实际安装/卸载、重启及长时间业务流量回归。
 
 ## 免责声明
 

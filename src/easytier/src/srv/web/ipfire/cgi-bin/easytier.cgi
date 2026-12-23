@@ -70,7 +70,7 @@ my $status=eval {JSON::PP->new->utf8->decode($raw)};
 die 'Status unavailable' unless $ok && ref($status) eq 'HASH';
 my $s=$status->{config};
 my %main; General::readhash('/var/ipfire/main/settings',\%main);
-my $language=$main{LANGUAGE}//'en';
+my $language=Lang::CommunityLocale($main{LANGUAGE});
 $language = 'tw' if $language =~ /^(?:tw|zh[-_](?:TW|Hant))/i;
 $language = 'zh' if $language =~ /^(?:zh|zh[-_](?:CN|Hans))$/i;
 my %traditional=(

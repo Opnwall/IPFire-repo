@@ -1,4 +1,8 @@
 #!/bin/sh
+# Validate before copying files or changing service state.
+[ "$(uname -m)" = x86_64 ] && [ "$(cat /opt/pakfire/db/core/mine 2>/dev/null)" = 207 ] || {
+    echo 'Requires IPFire Core 207 on x86_64' >&2; exit 1;
+}
 set -eu
 
 GREEN="\033[32m"
@@ -61,7 +65,8 @@ log "$YELLOW" "Cleaning old Lucky iframe CSP rule..."
 cleanup_old_webui_csp
 
 if [ -x /opt/lucky/bin/lucky ]; then
-	/opt/lucky/bin/lucky -v >/opt/lucky/VERSION 2>/dev/null || echo "v2.27.2" >/opt/lucky/VERSION
+	lucky_version="$(/opt/lucky/bin/lucky -info | sed -n 's/.*"Version":"\([^"*]*\)".*/v\1/p')"
+	printf '%s\n' "${lucky_version:-v3.5.0}" >/opt/lucky/VERSION
 else
 	log "$RED" "Lucky binary is missing at /opt/lucky/bin/lucky."
 fi

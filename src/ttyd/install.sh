@@ -1,4 +1,8 @@
 #!/bin/sh
+# Validate before copying files or changing service state.
+[ "$(uname -m)" = x86_64 ] && [ "$(cat /opt/pakfire/db/core/mine 2>/dev/null)" = 207 ] || {
+    echo 'Requires IPFire Core 207 on x86_64' >&2; exit 1;
+}
 set -eu
 
 NAME="${NAME:-ttyd}"

@@ -57,6 +57,6 @@ print_step "Reloading Web service"
 echo
 echo "AdGuard Home uninstallation completed."
 
-# Remove only this addon's Core 206 language adapter.
+# Remove only this addon's Core 207 language adapter.
 rm -f /var/ipfire/community-lang/adguardhome.pl
 rm -rf /var/ipfire/community-lang/adguardhome

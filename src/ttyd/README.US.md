@@ -6,11 +6,11 @@
 # ttyd for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> Plugin version: **1.0.5** · Target: **IPFire 2.29 Core Update 206 (x86_64)**
+> Plugin version: **1.0.6** · Target: **IPFire 2.29 Core Update 207 (x86_64)**
 
 This community plugin integrates ttyd into the IPFire management interface, providing an interactive browser terminal for system administration and troubleshooting. The terminal connects to a host over SSH; the default target is IPFire itself.
 
@@ -125,7 +125,9 @@ The uninstaller prefers restoring the Web server configuration backup saved duri
 
 ## Validation Scope
 
-On November 25, 2026, isolated syntax, translation-resource and initial English/Simplified/Traditional CGI page checks passed in a Core 206 x86_64 environment. Live browser-terminal connections, reboot and complete installation/uninstallation regression were not repeated in this run.
+Isolated syntax, language resources and English, Simplified Chinese and Traditional Chinese pages were checked on an actual Core 207 x86_64 system, including locale settings with `.UTF-8` suffixes.
+
+A complete live installation/uninstallation, reboot and long-running traffic regression was not repeated for every plugin in this run.
 
 ## Project Information
 

@@ -6,11 +6,11 @@
 # Syncthing for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> Plugin version: **1.0.5** · Target: **IPFire 2.29 Core Update 206 (x86_64)**
+> Plugin version: **1.0.6** · Target: **IPFire 2.29 Core Update 207 (x86_64)**
 
 Syncthing is a free, open-source continuous file synchronization tool. It synchronizes files directly between devices without a central cloud server, using encrypted connections. Syncthing supports Windows, macOS, Linux and other platforms for self-hosted, peer-to-peer synchronization across computers and networks.
 
@@ -39,6 +39,14 @@ After installation, open **Services > Syncthing**.
 ```sh
 sh uninstall.sh
 ```
+
+## Validation Scope
+
+Isolated syntax, language resources and English, Simplified Chinese and Traditional Chinese pages were checked on an actual Core 207 x86_64 system, including locale settings with `.UTF-8` suffixes.
+
+The updated binary passed version execution and Web startup checks in a separate network namespace.
+
+A complete live installation/uninstallation, reboot and long-running traffic regression was not repeated for every plugin in this run.
 
 ## Disclaimer
 

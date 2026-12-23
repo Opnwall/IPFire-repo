@@ -6,11 +6,11 @@
 # DDNS Provider Patch for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> 插件版本：**1.0.4** · 适用系统：**IPFire 2.29 Core Update 206（x86_64）**
+> 插件版本：**1.0.5** · 适用系统：**IPFire 2.29 Core Update 207（x86_64）**
 
 这个补丁包为 IPFire 的 `ddns` 动态域名组件增加以下服务商支持：
 
@@ -46,7 +46,7 @@ chmod +x install.sh uninstall.sh
 - 执行 Python 语法检查
 - 验证新服务商是否已被 `/usr/bin/ddns` 识别
 
-安装脚本会通过 Python 自动识别当前 `ddns` 包目录。Core Update 206 的路径为：
+安装脚本会通过 Python 自动识别当前 `ddns` 包目录。Core Update 207 的路径为：
 
 ```text
 /usr/lib/python3.10/site-packages/ddns
@@ -180,6 +180,14 @@ ipfire-ddns-cloudflare.patch
 ```text
 src/patches/ddns-014-dns-provider-support.patch
 ```
+
+## 验证范围
+
+已在实际 Core 207 x86_64 系统上完成隔离语法、语言资源及英文、简体中文、繁体中文页面检查，包含带 `.UTF-8` 的语言设置。
+
+补丁在设备源码副本上完成反向还原、重新应用及 Python 编译检查；未执行服务商 API 写入。
+
+本轮未对全部插件重复执行实际安装/卸载、重启及长时间业务流量回归。
 
 ## 免责声明
 

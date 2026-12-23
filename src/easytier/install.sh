@@ -1,10 +1,14 @@
 #!/bin/bash
+# Validate before copying files or changing service state.
+[ "$(uname -m)" = x86_64 ] && [ "$(cat /opt/pakfire/db/core/mine 2>/dev/null)" = 207 ] || {
+    echo 'Requires IPFire Core 207 on x86_64' >&2; exit 1;
+}
 set -euo pipefail
 base=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 [[ $(id -u) == 0 && $(uname -m) == x86_64 ]] || { echo 'Requires root on x86_64'; exit 1; }
 case "$(cat /opt/pakfire/db/core/mine)" in
-    204|205|206) ;;
-    *) echo 'Supported on Core 204/205/206 only'; exit 1 ;;
+    207) ;;
+    *) echo 'Supported on Core 207 only'; exit 1 ;;
 esac
 for file in easytier-core easytier-cli; do
     [[ $(od -An -tx1 -N4 "$base/src/usr/local/bin/$file" | tr -d ' \n') == 7f454c46 ]] || exit 1

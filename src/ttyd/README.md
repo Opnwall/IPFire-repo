@@ -6,15 +6,15 @@
 # ttyd for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> 插件版本：**1.0.5** · 适用系统：**IPFire 2.29 Core Update 206（x86_64）**
+> 插件版本：**1.0.6** · 适用系统：**IPFire 2.29 Core Update 207（x86_64）**
 
-插件版本：**1.0.5**
+插件版本：**1.0.6**
 
-适用系统：**IPFire 2.29 Core Update 206，x86_64**
+适用系统：**IPFire 2.29 Core Update 207，x86_64**
 
 本社区插件将 ttyd 集成到 IPFire 管理界面，通过浏览器打开交互式终端，便于执行系统管理和故障排查命令。终端通过 SSH 连接目标主机，默认目标是 IPFire 本机。
 
@@ -129,7 +129,9 @@ sh uninstall.sh
 
 ## 验证范围
 
-2026 年 11 月 25 日已完成 Core 206 x86_64 环境下的隔离语法检查、翻译资源检查和英、简、繁初始 CGI 页面检查。本轮未重新完成浏览器终端实际连接、设备重启，以及完整安装和卸载回归测试。
+已在实际 Core 207 x86_64 系统上完成隔离语法、语言资源及英文、简体中文、繁体中文页面检查，包含带 `.UTF-8` 的语言设置。
+
+本轮未对全部插件重复执行实际安装/卸载、重启及长时间业务流量回归。
 
 ## 项目说明
 

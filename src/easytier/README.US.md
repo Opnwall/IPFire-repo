@@ -6,11 +6,11 @@
 # EasyTier for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> Plugin version: **1.0.2** · Target: **IPFire 2.29 Core Update 206 (x86_64)**
+> Plugin version: **1.0.3** · Target: **IPFire 2.29 Core Update 207 (x86_64)**
 
 A community EasyTier mesh VPN plugin for IPFire. Configure a network name, password and peers through the Web UI to connect devices across locations and optionally access remote LANs.
 
@@ -20,9 +20,9 @@ This is not an official IPFire or EasyTier plugin.
 
 | Item | Details |
 | --- | --- |
-| Plugin version | 1.0.2 |
+| Plugin version | 1.0.3 |
 | Bundled binaries | EasyTier 2.6.4 core / CLI |
-| Supported system | IPFire 2.29 Core Update 206 |
+| Supported system | IPFire 2.29 Core Update 207 |
 | Architecture | x86_64 |
 | Menu | Services → EasyTier |
 | UI languages | Simplified Chinese, Traditional Chinese and English, following the GUI setting |
@@ -64,7 +64,7 @@ Skip repository setup if ipfrepo is already installed. The client verifies the p
 For offline installation, download and verify the archive, transfer it to IPFire, then run:
 
 ```sh
-tar -xzf easytier-1.0.2-x86_64.tar.gz
+tar -xzf easytier-1.0.3-x86_64.tar.gz
 cd easytier
 bash install.sh
 ```
@@ -194,6 +194,12 @@ The upstream LGPL-3.0 license is included as [LICENSE.EasyTier](LICENSE.EasyTier
 
 - [EasyTier project](https://github.com/EasyTier/EasyTier)
 - [Bundled v2.6.4 release](https://github.com/EasyTier/EasyTier/releases/tag/v2.6.4)
+
+## Validation Scope
+
+Isolated syntax, language resources and English, Simplified Chinese and Traditional Chinese pages were checked on an actual Core 207 x86_64 system, including locale settings with `.UTF-8` suffixes.
+
+A complete live installation/uninstallation, reboot and long-running traffic regression was not repeated for every plugin in this run.
 
 ## Disclaimer
 

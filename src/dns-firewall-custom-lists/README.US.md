@@ -6,11 +6,11 @@
 # DNS Firewall Custom Lists for IPFire
 
 <p>
-  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20206-orange" alt="IPFire">
+  <img src="https://img.shields.io/badge/IPFire-2.29%20Core%20207-orange" alt="IPFire">
   <img src="https://img.shields.io/badge/Platform-x86__64-blue" alt="Platform">
 </p>
 
-> Plugin version: **1.1.5** · Target: **IPFire 2.29 Core Update 206 (x86_64)**
+> Plugin version: **1.1.6** · Target: **IPFire 2.29 Core Update 207 (x86_64)**
 
 This plugin extends IPFire's native DNS Firewall page with user-managed HTTPS RPZ feeds while preserving the enable/disable and access-control behavior of official lists.
 
@@ -44,7 +44,7 @@ cd dns-firewall-custom-lists
 ./install.sh
 ```
 
-The installer checks Core 206 and required commands, validates script syntax, creates a timestamped backup under `/root`, installs files and language resources, prepares the shared lock and reloads DNS. Existing custom-list configuration is preserved. Core 206 does not depend on the legacy language-cache updater.
+The installer checks Core 207 and required commands, validates script syntax, creates a timestamped backup under `/root`, installs files and language resources, prepares the shared lock and reloads DNS. Existing custom-list configuration is preserved. Core 207 does not depend on the legacy language-cache updater.
 
 ## Usage
 
@@ -111,9 +111,11 @@ Uninstallation restores the official `dnsbl.cgi` and `update-rpzs` saved during 
 
 ## Validation Scope
 
-On November 25, 2026, Core 206 upgrade, English/Simplified/Traditional pages, the add-list form, normal DNS resolution and a secure transfer of one official zone were verified.
+Isolated syntax, language resources and English, Simplified Chinese and Traditional Chinese pages were checked on an actual Core 207 x86_64 system, including locale settings with `.UTF-8` suffixes.
 
-The full RPZ batch encountered an upstream TLS connection reset and was not counted as passed. Official transfers use bounded concurrency and a 180-second batch deadline; failure does not clear existing rules.
+A complete live installation/uninstallation, reboot and long-running traffic regression was not repeated for every plugin in this run.
+
+Full RPZ batch transfers were not repeated.
 
 ## Notes
 
